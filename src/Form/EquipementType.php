@@ -14,6 +14,8 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File;
+use App\Entity\Jeu;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 
 class EquipementType extends AbstractType
 {
@@ -47,7 +49,7 @@ class EquipementType extends AbstractType
                 'label' => 'Disponible à la réservation',
                 'required' => false,
             ])
-            
+
             ->add('photo', FileType::class, [
                 'label' => 'Photo (JPG, PNG ou WEBP, 2 Mo max)',
                 'mapped' => false,
@@ -60,7 +62,17 @@ class EquipementType extends AbstractType
                     ),
                 ],
             ])
+
+            ->add('jeux', EntityType::class, [
+                'class' => Jeu::class,
+                'choice_label' => fn (Jeu $jeu) => $jeu->getTitre() . ' (' . $jeu->getPlateforme() . ')',
+                    'multiple' => true,
+                    'expanded' => true,
+                    'required' => false,
+                'label' => 'Jeux installés sur cet équipement',
+            ])
         ;
+        
     }
 
     public function configureOptions(OptionsResolver $resolver): void

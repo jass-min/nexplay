@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ jeu.titre }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier « {{ jeu.titre }} »</h1>
+
+    {% if jeu.jaquette %}
+        <p>
+            Jaquette actuelle :<br>
+            <img src="{{ asset('uploads/jaquettes/' ~ jeu.jaquette) }}"
+                 alt="{{ jeu.titre }}" style="max-height: 180px;" class="rounded">
+        </p>
+        <p class="text-muted">Envoyez un nouveau fichier pour la remplacer.</p>
+    {% endif %}
+
+    {{ include('admin/jeu/_form.html.twig', {button_label: 'Mettre à jour'}) }}
+{% endblock %}

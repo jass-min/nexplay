@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Jeux{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Catalogue des jeux</h1>
+        <a href="{{ path('admin_jeu_new') }}" class="btn btn-primary">+ Ajouter un jeu</a>
+    </div>
+
+    {% if jeux is empty %}
+        <div class="alert alert-info">Aucun jeu pour le moment.</div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Jaquette</th>
+                        <th>Titre</th>
+                        <th>Genre</th>
+                        <th>Plateforme</th>
+                        <th>Équipements</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for jeu in jeux %}
+                    <tr>
+                        <td>
+                            {% if jeu.jaquette %}
+                                <img src="{{ asset('uploads/jaquettes/' ~ jeu.jaquette) }}"
+                                     alt="{{ jeu.titre }}" style="height: 60px;" class="rounded">
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ jeu.titre }}</td>
+                        <td>{{ jeu.genre }}</td>
+                        <td>{{ jeu.plateforme }}</td>
+                        <td><span class="badge bg-info">{{ jeu.equipements|length }}</span></td>
+                        <td class="text-end">
+                            <a href="{{ path('admin_jeu_show', {id: jeu.id}) }}" class="btn btn-sm btn-outline-info">Voir</a>
+                            <a href="{{ path('admin_jeu_edit', {id: jeu.id}) }}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                            <form method="post" action="{{ path('admin_jeu_delete', {id: jeu.id}) }}"
+                                  class="d-inline" onsubmit="return confirm('Supprimer ce jeu ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ jeu.id) }}">
+                                <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

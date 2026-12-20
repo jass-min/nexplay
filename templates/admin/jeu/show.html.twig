@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ jeu.titre }}{% endblock %}
+
+{% block body %}
+    <h1>{{ jeu.titre }}</h1>
+
+    <div class="row">
+        <div class="col-md-3">
+            {% if jeu.jaquette %}
+                <img src="{{ asset('uploads/jaquettes/' ~ jeu.jaquette) }}"
+                     alt="{{ jeu.titre }}" class="img-fluid rounded">
+            {% else %}
+                <div class="alert alert-light">Pas de jaquette.</div>
+            {% endif %}
+        </div>
+        <div class="col-md-9">
+            <table class="table">
+                <tr><th>Genre</th><td>{{ jeu.genre }}</td></tr>
+                <tr><th>Plateforme</th><td>{{ jeu.plateforme }}</td></tr>
+            </table>
+
+            <h4>Installé sur</h4>
+            {% if jeu.equipements is empty %}
+                <p class="text-muted">Aucun équipement associé.</p>
+            {% else %}
+                <ul>
+                    {% for equipement in jeu.equipements %}
+                        <li>
+                            <a href="{{ path('admin_equipement_show', {id: equipement.id}) }}">{{ equipement.nom }}</a>
+                            ({{ equipement.type.label }})
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+
+    <a href="{{ path('admin_jeu_index') }}" class="btn btn-secondary">Retour à la liste</a>
+    <a href="{{ path('admin_jeu_edit', {id: jeu.id}) }}" class="btn btn-warning">Modifier</a>
+{% endblock %}
