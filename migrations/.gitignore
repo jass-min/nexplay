@@ -1,0 +1,4 @@
+###> uploads ###
+/public/uploads/*/*
+!/public/uploads/*/.gitkeep
+###< uploads ###

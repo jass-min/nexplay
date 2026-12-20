@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Équipements{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Équipements</h1>
+        <a href="{{ path('admin_equipement_new') }}" class="btn btn-primary">+ Ajouter un équipement</a>
+    </div>
+
+    {% if equipements is empty %}
+        <div class="alert alert-info">Aucun équipement pour le moment.</div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-striped align-middle">
+                <thead>
+                    <tr>
+                        <th>Photo</th>
+                        <th>Nom</th>
+                        <th>Type</th>
+                        <th>Prix / heure</th>
+                        <th>Capacité</th>
+                        <th>État</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for equipement in equipements %}
+                    <tr>
+                        <td>
+                            {% if equipement.photo %}
+                                <img src="{{ asset('uploads/equipements/' ~ equipement.photo) }}"
+                                     alt="{{ equipement.nom }}" style="height: 50px;" class="rounded">
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ equipement.nom }}</td>
+                        <td>{{ equipement.type.label }}</td>
+                        <td>{{ equipement.prixHeure|number_format(2, ',', ' ') }} DT</td>
+                        <td>{{ equipement.capacite }}</td>
+                        <td>
+                            {% if equipement.disponible %}
+                                <span class="badge bg-success">Disponible</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Indisponible</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <a href="{{ path('admin_equipement_show', {id: equipement.id}) }}" class="btn btn-sm btn-outline-info">Voir</a>
+                            <a href="{{ path('admin_equipement_edit', {id: equipement.id}) }}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                            <form method="post" action="{{ path('admin_equipement_delete', {id: equipement.id}) }}"
+                                  class="d-inline" onsubmit="return confirm('Supprimer cet équipement ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ equipement.id) }}">
+                                <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

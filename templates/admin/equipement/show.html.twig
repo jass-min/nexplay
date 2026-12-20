@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ equipement.nom }}{% endblock %}
+
+{% block body %}
+    <h1>{{ equipement.nom }}</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            {% if equipement.photo %}
+                <img src="{{ asset('uploads/equipements/' ~ equipement.photo) }}"
+                     alt="{{ equipement.nom }}" class="img-fluid rounded">
+            {% else %}
+                <div class="alert alert-light">Pas de photo.</div>
+            {% endif %}
+        </div>
+        <div class="col-md-8">
+            <table class="table">
+                <tr><th>Type</th><td>{{ equipement.type.label }}</td></tr>
+                <tr><th>Prix / heure</th><td>{{ equipement.prixHeure|number_format(2, ',', ' ') }} DT</td></tr>
+                <tr><th>Capacité</th><td>{{ equipement.capacite }}</td></tr>
+                <tr>
+                    <th>État</th>
+                    <td>
+                        {% if equipement.disponible %}
+                            <span class="badge bg-success">Disponible</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Indisponible</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <a href="{{ path('admin_equipement_index') }}" class="btn btn-secondary">Retour à la liste</a>
+    <a href="{{ path('admin_equipement_edit', {id: equipement.id}) }}" class="btn btn-warning">Modifier</a>
+{% endblock %}

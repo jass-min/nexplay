@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ equipement.nom }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier « {{ equipement.nom }} »</h1>
+
+    {% if equipement.photo %}
+        <p>
+            Photo actuelle :<br>
+            <img src="{{ asset('uploads/equipements/' ~ equipement.photo) }}"
+                 alt="{{ equipement.nom }}" style="max-height: 150px;" class="rounded">
+        </p>
+        <p class="text-muted">Envoyez un nouveau fichier pour remplacer cette photo.</p>
+    {% endif %}
+
+    {{ include('admin/equipement/_form.html.twig', {button_label: 'Mettre à jour'}) }}
+{% endblock %}
