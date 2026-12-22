@@ -20,13 +20,9 @@
                 <tr><th>Prix / heure</th><td>{{ equipement.prixHeure|number_format(2, ',', ' ') }} DT</td></tr>
                 <tr><th>Capacité</th><td>{{ equipement.capacite }}</td></tr>
                 <tr>
-                    <th>État</th>
+                    <th>Statut</th>
                     <td>
-                        {% if equipement.disponible %}
-                            <span class="badge bg-success">Disponible</span>
-                        {% else %}
-                            <span class="badge bg-secondary">Indisponible</span>
-                        {% endif %}
+                        <span class="badge bg-{{ equipement.statut.badge }}">{{ equipement.statut.label }}</span>
                     </td>
                 </tr>
             </table>

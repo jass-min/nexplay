@@ -40,11 +40,7 @@
                         <td>{{ equipement.prixHeure|number_format(2, ',', ' ') }} DT</td>
                         <td>{{ equipement.capacite }}</td>
                         <td>
-                            {% if equipement.disponible %}
-                                <span class="badge bg-success">Disponible</span>
-                            {% else %}
-                                <span class="badge bg-secondary">Indisponible</span>
-                            {% endif %}
+                            <span class="badge bg-{{ equipement.statut.badge }}">{{ equipement.statut.label }}</span>
                         </td>
                         <td class="text-end">
                             <a href="{{ path('admin_equipement_show', {id: equipement.id}) }}" class="btn btn-sm btn-outline-info">Voir</a>

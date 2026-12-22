@@ -8,6 +8,8 @@ enum TypeEquipement: string
     case PS5 = 'PS5';
     case XBOX = 'XBOX';
     case VR = 'VR';
+    case SWITCH = 'SWITCH';
+
 
     public function label(): string
     {
@@ -16,6 +18,7 @@ enum TypeEquipement: string
             self::PS5 => 'PlayStation 5',
             self::XBOX => 'Xbox',
             self::VR => 'Réalité virtuelle',
+            self::SWITCH => 'Nintendo Switch',
         };
     }
 }

@@ -16,6 +16,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File;
 use App\Entity\Jeu;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
+use App\Enum\StatutEquipement;
 
 class EquipementType extends AbstractType
 {
@@ -35,6 +36,7 @@ class EquipementType extends AbstractType
 
             ->add('prixHeure', NumberType::class, [
                 'label' => 'Prix par heure (DT)',
+                'input' => 'string',
                 'html5' => true,
                 'scale' => 2,
                 'attr' => ['step' => '0.01', 'min' => 0],
@@ -45,11 +47,13 @@ class EquipementType extends AbstractType
                 'attr' => ['min' => 1],
             ])
 
-            ->add('disponible', CheckboxType::class, [
-                'label' => 'Disponible à la réservation',
-                'required' => false,
+            ->add('statut', EnumType::class, [
+                'class' => StatutEquipement::class,
+                'label' => 'Statut',
+                'placeholder' => false,
+                'choice_label' => fn (StatutEquipement $statut) => $statut->label(),
             ])
-
+            
             ->add('photo', FileType::class, [
                 'label' => 'Photo (JPG, PNG ou WEBP, 2 Mo max)',
                 'mapped' => false,

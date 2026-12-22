@@ -15,31 +15,43 @@
 
         {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
         {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+            <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
+            <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+            <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
     <body>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-    <div class="container">
-        <a class="navbar-brand" href="{{ path('app_home') }}">NEXPLAY</a>
-        <div class="navbar-nav">
-            <a class="nav-link" href="{{ path('admin_equipement_index') }}">Équipements</a>
-            <a class="nav-link" href="{{ path('admin_jeu_index') }}">Jeux</a>
-        </div>
-        
-    </div>
-</nav>
+        <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand" href="{{ path('app_home') }}">NEXPLAY</a>
 
-<main class="container">
-    {% for type, messages in app.flashes %}
-        {% for message in messages %}
-            <div class="alert alert-{{ type }}">{{ message }}</div>
-        {% endfor %}
-    {% endfor %}
+                <div class="navbar-nav me-auto">
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a class="nav-link" href="{{ path('admin_equipement_index') }}">Équipements</a>
+                        <a class="nav-link" href="{{ path('admin_jeu_index') }}">Jeux</a>
+                    {% endif %}
+                </div>
 
-    {% block body %}{% endblock %}
-</main>
+                <div class="navbar-nav">
+                    {% if app.user %}
+                        <span class="navbar-text me-3">{{ app.user.prenom }} {{ app.user.nom }}</span>
+                        <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+                    {% else %}
+                        <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+                        <a class="nav-link" href="{{ path('app_register') }}">Inscription</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
+        <main class="container">
+            {% for type, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ type }}">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </main>
     </body>
 </html>

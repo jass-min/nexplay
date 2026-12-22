@@ -10,6 +10,8 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
+use App\Enum\StatutEquipement;
+
 #[ORM\Entity(repositoryClass: EquipementRepository::class)]
 class Equipement
 {
@@ -30,18 +32,18 @@ class Equipement
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $photo = null;
 
-    #[ORM\Column(type: Types::FLOAT)]
+    #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
     #[Assert\NotNull(message: "Le prix horaire est obligatoire.")]
     #[Assert\Positive(message: "Le prix horaire doit être strictement positif.")]
-    private ?float $prixHeure = null;
+    private ?string $prixHeure = null;
 
     #[ORM\Column]
     #[Assert\NotNull(message: "La capacité est obligatoire.")]
     #[Assert\Positive(message: "La capacité doit être au moins 1.")]
     private ?int $capacite = null;
 
-    #[ORM\Column]
-    private bool $disponible = true;
+    #[ORM\Column(type: Types::STRING, length: 20, enumType: StatutEquipement::class)]
+    private StatutEquipement $statut = StatutEquipement::ACTIF;
 
     /**
      * Côté propriétaire de la relation ManyToMany avec Jeu.
@@ -95,12 +97,14 @@ class Equipement
         return $this;
     }
 
-    public function getPrixHeure(): ?float
+    // Doctrine retourne les colonnes DECIMAL sous forme de chaînes en PHP afin de préserver la précision des valeurs décimales.
+
+    public function getPrixHeure(): ?string 
     {
         return $this->prixHeure;
     }
 
-    public function setPrixHeure(?float $prixHeure): static
+    public function setPrixHeure(?  string $prixHeure): static
     {
         $this->prixHeure = $prixHeure;
 
@@ -119,17 +123,25 @@ class Equipement
         return $this;
     }
 
-    public function isDisponible(): bool
+    public function getStatut(): StatutEquipement
     {
-        return $this->disponible;
+        return $this->statut;
     }
 
-    public function setDisponible(bool $disponible): static
+    public function setStatut(StatutEquipement $statut): static
     {
-        $this->disponible = $disponible;
+        $this->statut = $statut;
 
         return $this;
     }
+
+    //La règle « seul un équipement ACTIF peut être réservé » est maintenant exprimée par estReservable()
+
+    public function estReservable(): bool
+    {
+        return $this->statut === StatutEquipement::ACTIF;
+    }
+
 
     /**
      * @return Collection<int, Jeu>
