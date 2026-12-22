@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Repository\TournoiRepository;
 
 #[Route('/admin/jeu')]
 class JeuController extends AbstractController
@@ -134,6 +135,7 @@ class JeuController extends AbstractController
         int $id,
         Request $request,
         JeuRepository $jeuRepository,
+        TournoiRepository $tournoiRepository,
         EntityManagerInterface $entityManager,
         FileUploader $fileUploader
     ): Response {
@@ -141,6 +143,12 @@ class JeuController extends AbstractController
 
         if (!$jeu) {
             throw $this->createNotFoundException('Jeu introuvable.');
+        }
+
+        if ($tournoiRepository->count(['jeu' => $jeu]) > 0) {
+            $this->addFlash('danger', 'Ce jeu est utilisé par un ou plusieurs tournois : il ne peut pas être supprimé.');
+
+            return $this->redirectToRoute('admin_jeu_index');
         }
 
         if ($this->isCsrfTokenValid('delete' . $jeu->getId(), $request->request->get('_token'))) {

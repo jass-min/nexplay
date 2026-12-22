@@ -1,0 +1,6 @@
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+
+    <button type="submit" class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
+    <a href="{{ path('admin_tournoi_index') }}" class="btn btn-secondary">Annuler</a>
+{{ form_end(form) }}

@@ -10,6 +10,7 @@ parameters:
     equipements_directory: '%kernel.project_dir%/public/uploads/equipements'
     jaquettes_directory: '%kernel.project_dir%/public/uploads/jaquettes'
     affiches_directory: '%kernel.project_dir%/public/uploads/affiches'
+    tournois_directory: '%kernel.project_dir%/public/uploads/tournois'
 
 services:
     # default configuration for services in *this* file

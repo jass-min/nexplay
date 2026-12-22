@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ tournoi.titre }}{% endblock %}
+
+{% block body %}
+    <h1>Modifier « {{ tournoi.titre }} »</h1>
+
+    {% if tournoi.affiche %}
+        <p>
+            Affiche actuelle :<br>
+            <img src="{{ asset('uploads/affiches/' ~ tournoi.affiche) }}"
+                 alt="{{ tournoi.titre }}" style="max-height: 180px;" class="rounded">
+        </p>
+        <p class="text-muted">Envoyez un nouveau fichier pour remplacer l'affiche.</p>
+    {% endif %}
+
+    {% if tournoi.photos is not empty %}
+        <h5>Galerie actuelle</h5>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+            {% for photo in tournoi.photos %}
+                <div class="text-center">
+                    <img src="{{ asset('uploads/tournois/' ~ photo) }}" alt="" style="height: 100px;" class="rounded d-block mb-1">
+                    <form method="post" action="{{ path('admin_tournoi_photo_delete', {id: tournoi.id}) }}"
+                          onsubmit="return confirm('Supprimer cette photo ?');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('photo' ~ tournoi.id) }}">
+                        <input type="hidden" name="photo" value="{{ photo }}">
+                        <button class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+        <p class="text-muted">Les nouvelles photos envoyées ci-dessous s'ajoutent à la galerie.</p>
+    {% endif %}
+
+    {{ include('admin/tournoi/_form.html.twig', {button_label: 'Mettre à jour'}) }}
+{% endblock %}
