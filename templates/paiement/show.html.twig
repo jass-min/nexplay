@@ -1,0 +1,85 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du paiement{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Détails du paiement #{{ paiement.id }}</h1>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <p>
+                <strong>Date :</strong>
+                {{ paiement.createdAt|date('d/m/Y H:i') }}
+            </p>
+
+            <p>
+                <strong>Montant :</strong>
+                {{ paiement.montant }} TND
+            </p>
+
+            <p>
+                <strong>Mode de paiement :</strong>
+                {{ paiement.mode.label }}
+            </p>
+
+            <p>
+                <strong>Statut :</strong>
+                {{ paiement.statut.label }}
+            </p>
+
+            <p>
+                <strong>Opération :</strong>
+                {% if paiement.reservation %}
+                    Réservation #{{ paiement.reservation.id }}
+                {% elseif paiement.vente %}
+                    Vente #{{ paiement.vente.id }}
+                {% elseif paiement.inscription %}
+                    Inscription #{{ paiement.inscription.id }}
+                {% endif %}
+            </p>
+
+            <hr>
+
+            {% if paiement.statut.value == 'EN_ATTENTE' %}
+                <form method="post"
+                      action="{{ path('app_paiement_confirmer', {id: paiement.id}) }}"
+                      class="d-inline">
+                    <input type="hidden"
+                           name="_token"
+                           value="{{ csrf_token('confirm_paiement_' ~ paiement.id) }}">
+                    <button class="btn btn-success" type="submit">
+                        Confirmer le paiement
+                    </button>
+                </form>
+
+                <form method="post"
+                      action="{{ path('app_paiement_annuler', {id: paiement.id}) }}"
+                      class="d-inline"
+                      onsubmit="return confirm('Voulez-vous vraiment annuler ce paiement ?');">
+                    <input type="hidden"
+                           name="_token"
+                           value="{{ csrf_token('cancel_paiement_' ~ paiement.id) }}">
+                    <button class="btn btn-danger" type="submit">
+                        Annuler
+                    </button>
+                </form>
+            {% endif %}
+
+            <a href="{{ path('app_paiement_index') }}"
+               class="btn btn-secondary">
+                Retour à mes paiements
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau paiement{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Nouveau paiement</h1>
+
+    <div class="card mt-3">
+        <div class="card-body">
+            <h5 class="card-title">Détails de l'opération</h5>
+
+            <p>
+                <strong>Type :</strong>
+                {% if type == 'reservation' %}
+                    Réservation #{{ operation.id }}
+                {% elseif type == 'vente' %}
+                    Vente #{{ operation.id }}
+                {% else %}
+                    Inscription #{{ operation.id }}
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Montant à payer :</strong>
+                {{ montant }} TND
+            </p>
+
+            <hr>
+
+            {{ form_start(form) }}
+
+                {{ form_row(form.mode) }}
+
+                <div class="alert alert-info">
+                    Paiement de démonstration : aucun paiement bancaire réel ne sera effectué.
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Créer le paiement
+                </button>
+
+                <a href="{{ path('app_paiement_index') }}"
+                   class="btn btn-secondary">
+                    Retour
+                </a>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}

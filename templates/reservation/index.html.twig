@@ -1,0 +1,98 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes réservations - NexPlay{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Gestion des réservations</h1>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    {% if not isAdmin|default(false) %}
+        <a href="{{ path('app_reservation_new') }}" class="btn btn-primary mb-3">
+            Nouvelle réservation
+        </a>
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    {% if isAdmin|default(false) %}
+                        <th>Client</th>
+                    {% endif %}
+                    <th>Équipement</th>
+                    <th>Jeu</th>
+                    <th>Date début</th>
+                    <th>Date fin</th>
+                    <th>Montant estimé</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for reservation in reservations %}
+                <tr>
+                    <td>{{ reservation.id }}</td>
+
+                    {% if isAdmin|default(false) %}
+                        <td>{{ reservation.user.prenom }} {{ reservation.user.nom }}</td>
+                    {% endif %}
+
+                    <td>{{ reservation.equipement.nom }}</td>
+                    <td>{{ reservation.jeu ? reservation.jeu.titre : '-' }}</td>
+                    <td>{{ reservation.dateDebut|date('d/m/Y H:i') }}</td>
+                    <td>{{ reservation.dateFin|date('d/m/Y H:i') }}</td>
+                    <td>{{ reservation.calculerMontant() }} DT</td>
+                    <td>{{ reservation.statut.value }}</td>
+
+                    <td>
+                        <a href="{{ path('app_reservation_show', {id: reservation.id}) }}"
+                           class="btn btn-info btn-sm">
+                            Détails
+                        </a>
+
+                        {% if isAdmin|default(false) and reservation.statut.value == 'EN_ATTENTE' %}
+                            <form method="post"
+                                  action="{{ path('app_reservation_confirm', {id: reservation.id}) }}"
+                                  style="display:inline">
+                                <input type="hidden" name="_token"
+                                       value="{{ csrf_token('confirm' ~ reservation.id) }}">
+                                <button class="btn btn-success btn-sm">
+                                    Confirmer
+                                </button>
+                            </form>
+                        {% elseif not isAdmin|default(false) and reservation.statut.value == 'EN_ATTENTE' %}
+                            <form method="post"
+                                  action="{{ path('app_reservation_cancel', {id: reservation.id}) }}"
+                                  style="display:inline">
+                                <input type="hidden" name="_token"
+                                       value="{{ csrf_token('cancel' ~ reservation.id) }}">
+                                <button class="btn btn-danger btn-sm">
+                                    Annuler
+                                </button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="{{ isAdmin|default(false) ? 9 : 8 }}">
+                        Aucune réservation trouvée.
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle réservation - NexPlay{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Nouvelle réservation</h1>
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    {{ form_start(form) }}
+
+        {{ form_row(form.dateDebut) }}
+        {{ form_row(form.dateFin) }}
+        {{ form_row(form.equipement) }}
+        {{ form_row(form.jeu) }}
+        {{ form_row(form.submit) }}
+
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_reservation_index') }}" class="btn btn-secondary mt-3">
+        Retour
+    </a>
+</div>
+{% endblock %}

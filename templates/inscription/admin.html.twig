@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des inscriptions{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Gestion des inscriptions</h1>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    {% for message in app.flashes('warning') %}
+        <div class="alert alert-warning">{{ message }}</div>
+    {% endfor %}
+
+    {% if inscriptions is empty %}
+        <p>Aucune inscription enregistrée.</p>
+    {% else %}
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Utilisateur</th>
+                    <th>Tournoi</th>
+                    <th>Date</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inscription in inscriptions %}
+                    <tr>
+                        <td>
+                            {{ inscription.user.prenom }}
+                            {{ inscription.user.nom }}
+                        </td>
+                        <td>{{ inscription.tournoi.titre }}</td>
+                        <td>{{ inscription.dateInscription|date('d/m/Y H:i') }}</td>
+                        <td>{{ inscription.statut.label }}</td>
+                        <td>
+                            <a href="{{ path('app_inscription_show', {id: inscription.id}) }}"
+                               class="btn btn-info btn-sm">
+                                Détails
+                            </a>
+
+                            {% if inscription.statut.value == 'EN_ATTENTE' %}
+                                <form method="post"
+                                      action="{{ path('app_inscription_confirm', {id: inscription.id}) }}"
+                                      style="display:inline-block">
+                                    <input type="hidden" name="_token"
+                                           value="{{ csrf_token('confirm_inscription_' ~ inscription.id) }}">
+                                    <button class="btn btn-success btn-sm">
+                                        Confirmer
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

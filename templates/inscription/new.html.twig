@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle inscription{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>S'inscrire à un tournoi</h1>
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    {{ form_start(form) }}
+
+        {{ form_row(form.tournoi) }}
+
+        {{ form_row(form.submit) }}
+
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_inscription_index') }}" class="btn btn-secondary mt-3">
+        Retour à mes inscriptions
+    </a>
+</div>
+{% endblock %}

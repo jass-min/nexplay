@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de l'inscription{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Détails de l'inscription</h1>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Numéro</th>
+            <td>{{ inscription.id }}</td>
+        </tr>
+        <tr>
+            <th>Utilisateur</th>
+            <td>{{ inscription.user.prenom }} {{ inscription.user.nom }}</td>
+        </tr>
+        <tr>
+            <th>Tournoi</th>
+            <td>{{ inscription.tournoi.titre }}</td>
+        </tr>
+        <tr>
+            <th>Date d'inscription</th>
+            <td>{{ inscription.dateInscription|date('d/m/Y H:i') }}</td>
+        </tr>
+        <tr>
+            <th>Statut</th>
+            <td>{{ inscription.statut.label }}</td>
+        </tr>
+        <tr>
+            <th>Frais d'inscription</th>
+            <td>{{ inscription.tournoi.fraisInscription }} DT</td>
+        </tr>
+    </table>
+
+    <a href="{{ path('app_inscription_index') }}" class="btn btn-secondary">
+        Retour
+    </a>
+</div>
+{% endblock %}

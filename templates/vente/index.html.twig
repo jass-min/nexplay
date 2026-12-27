@@ -1,0 +1,59 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes ventes{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Mes ventes</h1>
+
+    <form method="post" action="{{ path('app_vente_new') }}" class="mb-3">
+        <input type="hidden" name="_token" value="{{ csrf_token('new_vente') }}">
+
+        <button type="submit" class="btn btn-primary">
+            Nouvelle vente
+        </button>
+    </form>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    {% if ventes is empty %}
+        <p>Aucune vente pour le moment.</p>
+    {% else %}
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Statut</th>
+                    <th>Montant total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for vente in ventes %}
+                    <tr>
+                        <td>{{ vente.id }}</td>
+                        <td>{{ vente.dateVente|date('d/m/Y H:i') }}</td>
+                        <td>{{ vente.statut.label() }}</td>
+                        <td>{{ vente.montantTotal }} TND</td>
+                        <td>
+                            <a href="{{ path('app_vente_show', {id: vente.id}) }}"
+                               class="btn btn-info btn-sm">
+                                Détails
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

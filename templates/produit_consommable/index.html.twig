@@ -1,0 +1,77 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits consommables{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Gestion des produits consommables</h1>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    <a href="{{ path('app_produit_consommable_new') }}"
+       class="btn btn-primary mb-3">
+        Ajouter un produit
+    </a>
+
+    {% if produits is empty %}
+        <p>Aucun produit enregistré.</p>
+    {% else %}
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Nom</th>
+                    <th>Prix</th>
+                    <th>Stock</th>
+                    <th>État</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produit in produits %}
+                    <tr>
+                        <td>
+                            {% if produit.photo %}
+                                <img src="{{ asset('uploads/produits/' ~ produit.photo) }}"
+                                     alt="{{ produit.nom }}"
+                                     width="80">
+                            {% else %}
+                                Aucune photo
+                            {% endif %}
+                        </td>
+                        <td>{{ produit.nom }}</td>
+                        <td>{{ produit.prix }} DT</td>
+                        <td>{{ produit.stock }}</td>
+                        <td>
+                            {% if produit.estActif %}
+                                <span class="badge bg-success">Actif</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Inactif</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ path('app_produit_consommable_show', {id: produit.id}) }}"
+                               class="btn btn-info btn-sm">Détails</a>
+
+                            <a href="{{ path('app_produit_consommable_edit', {id: produit.id}) }}"
+                               class="btn btn-warning btn-sm">Modifier</a>
+
+                            <form method="post"
+                                  action="{{ path('app_produit_consommable_delete', {id: produit.id}) }}"
+                                  style="display:inline-block"
+                                  onsubmit="return confirm('Supprimer ce produit ?');">
+                                <input type="hidden" name="_token"
+                                       value="{{ csrf_token('delete_produit_' ~ produit.id) }}">
+                                <button class="btn btn-danger btn-sm">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

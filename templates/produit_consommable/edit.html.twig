@@ -1,0 +1,33 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un produit{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Modifier le produit</h1>
+
+    {% if produit.photo %}
+        <p>Photo actuelle :</p>
+        <img src="{{ asset('uploads/produits/' ~ produit.photo) }}"
+             alt="{{ produit.nom }}"
+             width="150"
+             class="mb-3">
+    {% endif %}
+
+    {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+        {{ form_row(form.nom) }}
+        {{ form_row(form.description) }}
+        {{ form_row(form.prix) }}
+        {{ form_row(form.stock) }}
+        {{ form_row(form.photoFile) }}
+        {{ form_row(form.estActif) }}
+        {{ form_row(form.submit) }}
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_produit_consommable_index') }}"
+       class="btn btn-secondary mt-3">
+        Retour
+    </a>
+</div>
+{% endblock %}

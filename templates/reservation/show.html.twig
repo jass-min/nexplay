@@ -1,0 +1,56 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail réservation - NexPlay{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Détail de la réservation #{{ reservation.id }}</h1>
+
+    <div class="card p-4">
+        <p>
+            <strong>Client :</strong>
+            {{ reservation.user.prenom }} {{ reservation.user.nom }}
+        </p>
+
+        <p>
+            <strong>Équipement :</strong>
+            {{ reservation.equipement.nom }}
+        </p>
+
+        <p>
+            <strong>Jeu :</strong>
+            {{ reservation.jeu ? reservation.jeu.titre : 'Aucun jeu' }}
+        </p>
+
+        <p>
+            <strong>Date de début :</strong>
+            {{ reservation.dateDebut|date('d/m/Y H:i') }}
+        </p>
+
+        <p>
+            <strong>Date de fin :</strong>
+            {{ reservation.dateFin|date('d/m/Y H:i') }}
+        </p>
+
+        <p>
+            <strong>Montant estimé :</strong>
+            {{ reservation.calculerMontant() }} DT
+        </p>
+
+        <p>
+            <strong>Statut :</strong>
+            {{ reservation.statut.value }}
+        </p>
+
+        <p>
+            <strong>Créée le :</strong>
+            {{ reservation.createdAt|date('d/m/Y H:i') }}
+        </p>
+    </div>
+
+    <a href="{{ path('app_reservation_index') }}" class="btn btn-secondary mt-3">
+        Retour aux réservations
+    </a>
+</div>
+{% endblock %}

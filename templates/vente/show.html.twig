@@ -1,0 +1,100 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la vente{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Vente N° {{ vente.id }}</h1>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+
+    <p><strong>Date :</strong> {{ vente.dateVente|date('d/m/Y H:i') }}</p>
+    <p><strong>Statut :</strong> {{ vente.statut.label() }}</p>
+    <p><strong>Montant total :</strong> {{ vente.montantTotal }} TND</p>
+
+    <hr>
+
+    <h3>Articles</h3>
+
+    {% if vente.lignesVente is empty %}
+        <p>Aucun article ajouté.</p>
+    {% else %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+                    <th>Prix unitaire</th>
+                    <th>Sous-total</th>
+                    {% if vente.statut.value == 'EN_COURS' %}
+                        <th>Action</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for ligne in vente.lignesVente %}
+                    <tr>
+                        <td>{{ ligne.produit.nom }}</td>
+                        <td>{{ ligne.quantite }}</td>
+                        <td>{{ ligne.prixUnitaire }} TND</td>
+                        <td>{{ ligne.calculerSousTotal() }} TND</td>
+
+                        {% if vente.statut.value == 'EN_COURS' %}
+                            <td>
+                                <form method="post"
+                                      action="{{ path('app_vente_remove_article', {
+                                          id: vente.id,
+                                          ligneId: ligne.id
+                                      }) }}"
+                                      onsubmit="return confirm('Supprimer cet article ?');">
+                                    <input type="hidden" name="_token"
+                                           value="{{ csrf_token('remove_article_' ~ ligne.id) }}">
+                                    <button class="btn btn-danger btn-sm">
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {% if vente.statut.value == 'EN_COURS' %}
+        <a href="{{ path('app_vente_add_article', {id: vente.id}) }}"
+           class="btn btn-primary">
+            Ajouter un article
+        </a>
+
+        <form method="post"
+              action="{{ path('app_vente_validate', {id: vente.id}) }}"
+              class="d-inline"
+              onsubmit="return confirm('Valider cette vente ?');">
+            <input type="hidden" name="_token"
+                   value="{{ csrf_token('validate_vente_' ~ vente.id) }}">
+            <button class="btn btn-success">Valider la vente</button>
+        </form>
+
+        <form method="post"
+              action="{{ path('app_vente_cancel', {id: vente.id}) }}"
+              class="d-inline"
+              onsubmit="return confirm('Annuler cette vente ?');">
+            <input type="hidden" name="_token"
+                   value="{{ csrf_token('cancel_vente_' ~ vente.id) }}">
+            <button class="btn btn-danger">Annuler la vente</button>
+        </form>
+    {% endif %}
+
+    <a href="{{ path('app_vente_index') }}" class="btn btn-secondary">
+        Retour
+    </a>
+</div>
+{% endblock %}

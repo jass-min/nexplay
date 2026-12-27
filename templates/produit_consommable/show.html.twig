@@ -1,0 +1,46 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du produit{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Détails du produit</h1>
+
+    {% if produit.photo %}
+        <img src="{{ asset('uploads/produits/' ~ produit.photo) }}"
+             alt="{{ produit.nom }}"
+             width="200"
+             class="mb-3">
+    {% endif %}
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Nom</th>
+            <td>{{ produit.nom }}</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td>{{ produit.description|default('Aucune description') }}</td>
+        </tr>
+        <tr>
+            <th>Prix</th>
+            <td>{{ produit.prix }} DT</td>
+        </tr>
+        <tr>
+            <th>Stock</th>
+            <td>{{ produit.stock }}</td>
+        </tr>
+        <tr>
+            <th>État</th>
+            <td>{{ produit.estActif ? 'Actif' : 'Inactif' }}</td>
+        </tr>
+    </table>
+
+    <a href="{{ path('app_produit_consommable_edit', {id: produit.id}) }}"
+       class="btn btn-warning">Modifier</a>
+
+    <a href="{{ path('app_produit_consommable_index') }}"
+       class="btn btn-secondary">Retour</a>
+</div>
+{% endblock %}
